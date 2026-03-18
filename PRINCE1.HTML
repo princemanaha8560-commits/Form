@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <script>
+        function validateForm() {
+            
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+            let error = document.getElementById("error");
+
+            error.innerHTML = "";
+
+            // Name validation
+            if (name === "") {
+                error.innerHTML = "Name is required";
+                return false;
+            }
+
+            // Email validation
+            let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+            if (!email.match(emailPattern)) {
+                error.innerHTML = "Enter a valid email";
+                return false;
+            }
+
+            // Password validation
+            if (password.length < 6) {
+                error.innerHTML = "Password must be at least 6 characters";
+                return false;
+            }
+
+            // Confirm password
+            if (password !== confirmPassword) {
+                error.innerHTML = "Passwords do not match";
+                return false;
+            }
+
+            alert("Registration Successful!");
+            return true;
+        }
+    </script>
+
+</head>
+<body>
+
+<h2>Registration Form</h2>
+
+<form onsubmit="return validateForm()">
+    
+    Name: <input type="text" id="name"><br><br>
+    
+    Email: <input type="text" id="email"><br><br>
+    
+    Password: <input type="password" id="password"><br><br>
+    
+    Confirm Password: <input type="password" id="confirmPassword"><br><br>
+    
+    <input type="submit" value="Register">
+
+</form>
+
+<p id="error" style="color:red;"></p>
+
+</body>
+</html>
